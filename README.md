@@ -1,13 +1,26 @@
 # Town Crier development fixtures
 
-This public repository distributes versioned, sanitized fixture archives used by Town Crier local development environments, coding agents, and Amp orbs. The fixture data contains public West Orange meeting materials plus clearly identified generated summaries. Generated summaries are non-official development material.
+No Town Crier fixture is currently published. The prior fixture release was
+withdrawn and must not be used as evidence of current-schema compatibility,
+redistribution rights, privacy review, or publication approval.
 
-The application repository pins an exact release URL, storage schema, byte size, and SHA-256 checksum in `fixtures/fast-e2e.lock.json`. Consumers must verify that checksum before extraction.
+Town Crier now creates project-authored synthetic development storage locally
+without downloading a fixture. This repository remains available for a future
+independently reviewed fixture publication.
 
-## Publication policy
+## Requirements for any future publication
 
-- Publish a new versioned release instead of replacing an existing asset.
-- Run the application repository’s `task fixture:audit` gate before upload.
-- Exclude resident accounts, credentials, auth secrets, tokens, OAuth clients, subscriptions, operational job history, environment files, database sidecars, and recordings.
-- Include the sanitized manifest beside every fixture archive.
-- Treat these archives as development fixtures, never production backups.
+Before publishing a new fixture, the exact candidate must:
+
+- use the Town Crier application's current storage schema;
+- pass the current fail-closed fixture sanitizer and publication audit;
+- receive an independent privacy review;
+- include a provenance manifest and complete retained-file inventory; and
+- receive exact-byte, size, and cryptographic-digest review for the archive,
+  embedded manifest, external manifest, checksum sidecar, SQLite database, and
+  every retained file.
+
+Future fixtures must exclude resident accounts, credentials, auth secrets,
+tokens, OAuth clients, subscriptions, operational job history, environment
+files, database sidecars, and recordings. Publication requires a new versioned
+release; prior withdrawn assets must not be restored or reused.
